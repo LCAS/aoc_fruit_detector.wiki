@@ -11,11 +11,11 @@
 [<p align="center">University of Lincoln, UK</p>]:#
 
 <p align="center">
-<a href="https://lcas.lincoln.ac.uk/nextcloud/index.php/apps/files/?dir=/shared/L-CAS/Agri-OpenCore/fruit_detector&fileid=6542736"> <img src="https://github.com/usmanzahidi/FruitDetector/blob/main/data/figure/download.png" width="150" height="50" border="10"/></p>
+<a href="https://lcas.lincoln.ac.uk/nextcloud/index.php/apps/files/?dir=/shared/L-CAS/Agri-OpenCore/fruit_detector&fileid=6542736"> <img src="https://github.com/LCAS/fruit_detector/blob/main/src/aoc_fruit_detector/scripts/data/figure/download.png" width="150" height="50" border="10"/></p>
 
 The FruitDetector module is a part of larger Agri-OpenCore framework and provides trained Mask-RCNN models for instance segmentation of Strawberries and Tomatoes. The datasets employed for training and test are also shared for evaluation purposes. 
 
-The system is fully integrated with ROS2 framework, which means that images, including colour and depth information, can be subscribed through a topic published by an RGBD camera node. Prediction results that contain fruit info, especially on detected fruit locations in terms of bounding boxes, segmentation masks, and 3D pose (position is available, but orientation is in progress), ripeness and size of detected fruits, and some other unique IDs of the detected fruits are published on ROS2 network. Therefore, a ROS2 bag file is also provided to test the integration of the module into ROS2. 
+The system is fully integrated with the ROS2 framework, which means that images, including colour and depth information, can be subscribed through a topic published by an RGBD camera node. Prediction results that contain fruit info, especially on detected fruit locations in terms of bounding boxes, segmentation masks, and 3D pose (position is available, but orientation is in progress), ripeness and size of detected fruits, and some other unique IDs of the detected fruits are published on ROS2 network. Therefore, a ROS2 bag file is also provided to test the integration of the module into ROS2. 
 
 <p align="center">
 <a href="https://www.youtube.com/watch?v=opyMHjnkTxs"> <img 
@@ -25,20 +25,22 @@ src="https://img.youtube.com/vi/opyMHjnkTxs/0.jpg" border="10"/>
 <p align="center">Data preview: Video showing detection of fruits and classification based on ripeness.</p>
 
 
-![strawberry annotation and prediction](https://github.com/usmanzahidi/FruitDetector/blob/main/data/figure/strawberry_prediction_rgbd.png)
-<p align="left">Strawberry: Original Image (Col 1, Row 1),Depth Image (Col 1, Row 2), Annotated Image (Col 2, row 1), Predicted Image (Col 2, row 2), Annotated Depth (Col 3, Row 1), Predicted Depth (Col 3, Row 2)</p>
+![strawberry annotation and prediction](https://github.com/LCAS/fruit_detector/blob/main/src/aoc_fruit_detector/scripts/data/figure/strawberry_prediction_rgbd.png)
+<p align="left">Strawberry: Original Image (Col 1, Row 1), Depth Image (Col 1, Row 2), Annotated Image (Col 2, row 1), Predicted Image (Col 2, row 2), Annotated Depth (Col 3, Row 1), Predicted Depth (Col 3, Row 2)</p>
 
 
-![tomato annotation and prediction](https://github.com/usmanzahidi/FruitDetector/blob/main/data/figure/tomato_prediction_rgbd.png)
-<p align="left">Tomato: Original Image (Col 1, Row 1),Depth Image (Col 1, Row 2), Annotated Image (Col 2, row 1), Predicted Image (Col 2, row 2), Annotated Depth (Col 3, Row 1), Predicted Depth (Col 3, Row 2)</p>
+![tomato annotation and prediction](https://github.com/LCAS/fruit_detector/blob/main/src/aoc_fruit_detector/scripts/data/figure/tomato_prediction_rgbd.png)
+<p align="left">Tomato: Original Image (Col 1, Row 1), Depth Image (Col 1, Row 2), Annotated Image (Col 2, row 1), Predicted Image (Col 2, row 2), Annotated Depth (Col 3, Row 1), Predicted Depth (Col 3, Row 2)</p>
 
+![ROS2 graph including nodes and topics](https://github.com/LCAS/fruit_detector/blob/main/src/aoc_fruit_detector/scripts/data/figure/ROS2_framework.png)
+<p align="left">ROS2 framework of the fruit detector package - RGBD images are captured from camera node and detection results are published on fruit info message</p>
 
 ***
 
 
 ### The dataset
 #### Strawberry
-This dataset contains strawberry images of two varieties, Driscoll's Katrina and Driscoll's Zara, grown at University of Lincoln at Riseholme during summer 2021 and fall 2022. A total of 380 images are annotated with class label fruit in first annotation and with class labels a. ripe, b. unripe in second annotations. Both annotations are provided in the dataset. The image and annotation attributes are given in Table 1.
+This dataset contains strawberry images of two varieties, Driscoll's Katrina and Driscoll's Zara, grown at the University of Lincoln at Riseholme during the summer of 2021 and fall of 2022. A total of 380 images are annotated with class label fruit in the first annotation and with class labels a. ripe, b. unripe in the second annotation. Both annotations are provided in the dataset. The image and annotation attributes are given in Table 1.
 
 |**Attributes**  |  **Value** |
 |--|--|
@@ -54,7 +56,7 @@ This dataset contains strawberry images of two varieties, Driscoll's Katrina and
 
 #### Tomato
 
-The dataset comprises tomato images from green-house (Flavourfresh), poly-tunnel (UoL) and  package house (Flavourfresh). The images were taken between August 2023 to August 2024. The variety is Piccolo vine tomatoes. Similar to strawberry dataset the annotations are provided in two COCO json files one having single label (fruit) and the other has two labels (ripe and unripe).
+The dataset comprises tomato images from green-house (Flavourfresh), poly-tunnel (UoL) and package house (Flavourfresh). The images were taken between August 2023 to August 2024. The variety is Piccolo vine tomatoes. Similar to the strawberry dataset the annotations are provided in two COCO json files one having a single label (fruit) and the other having two labels (ripe and unripe).
 
 |**Attributes**  |  **Value** |
 |--|--|
@@ -71,7 +73,7 @@ The dataset comprises tomato images from green-house (Flavourfresh), poly-tunnel
 
 ### Methodology
 
-A model is trained by Detectron2 Mask-RCNN from the annotations, a base model of Imagenet data trained on COCO Mask-RCNN was used on which futher training was performed on top of it. The SGD optimizer is employed for training with 60000 iterations. The distribution of train, test and validation datasets is given in Table 1. The augmentation parameter associated with training are a.Random crop b. Random Flip c. Random brightness within a given range d. Random contrast within a given range.
+A model is trained by Detectron2 Mask-RCNN from the annotations, a base model of Imagenet data trained on COCO Mask-RCNN was used on which futher training was performed on top of it. The SGD optimizer is employed for training with 60000 iterations. The distribution of train, test and validation datasets is given in Table 1. The augmentation parameters associated with training are a.Random crop b. Random Flip c. Random brightness within a given range d. Random contrast within a given range.
 
 It should be noted that all training and validations are performed on RGB images only and depth channel is not employed during these processes. The depth channel is segmented later according to the mask prediction on RGB images. The dataset do not provide depth images corresponding to the colour images.  
   
