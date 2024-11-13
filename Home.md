@@ -59,9 +59,6 @@ src="https://img.youtube.com/vi/opyMHjnkTxs/0.jpg" border="10"/>
 ![tomato annotation and prediction](https://github.com/LCAS/fruit_detector/blob/main/src/aoc_fruit_detector/scripts/data/figure/tomato_prediction_rgbd.png)
 <p align="left">Tomato: Original Image (Col 1, Row 1), Depth Image (Col 1, Row 2), Annotated Image (Col 2, row 1), Predicted Image (Col 2, row 2), Annotated Depth (Col 3, Row 1), Predicted Depth (Col 3, Row 2)</p>
 
-![ROS2 graph including nodes and topics](https://github.com/LCAS/fruit_detector/blob/main/src/aoc_fruit_detector/scripts/data/figure/ROS2_framework.png)
-<p align="left">ROS2 framework of the fruit detector package - RGBD images are captured from camera node and detection results are published on fruit info message</p>
-
 ***
 
 
