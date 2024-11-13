@@ -16,7 +16,9 @@
 
 The FruitDetector module is a part of larger Agri-OpenCore (AOC) framework and provides 
 
-**1. [Trained Mask-RCNN models](./1.-Trained-Models)** for instance segmentation of Strawberries and Tomatoes. Available pre-trained models are
+## [Trained-Models](./A.-Trained-Models)
+
+Trained Mask-RCNN models for instance segmentation of Strawberries and Tomatoes. Available pre-trained models are
 - Fruit Detector model for Strawberry
 - Fruit Detector and Ripeness Classifier model for Strawberry
 - Fruit Detector model for Tomato
