@@ -13,9 +13,14 @@
 <p align="center">
 <a href="https://lcas.lincoln.ac.uk/nextcloud/index.php/apps/files/?dir=/shared/L-CAS/Agri-OpenCore/fruit_detector&fileid=6542736"> <img src="https://github.com/LCAS/fruit_detector/blob/main/src/aoc_fruit_detector/scripts/data/figure/download.png" width="150" height="50" border="10"/></p>
 
-The FruitDetector module is a part of larger Agri-OpenCore framework and provides trained Mask-RCNN models for instance segmentation of Strawberries and Tomatoes. The datasets employed for training and test are also shared for evaluation purposes. 
+The FruitDetector module is a part of larger Agri-OpenCore (AOC) framework and provides 
 
-The system is fully integrated with the ROS2 framework, which means that images, including colour and depth information, can be subscribed through a topic published by an RGBD camera node. Prediction results that contain fruit info, especially on detected fruit locations in terms of bounding boxes, segmentation masks, and 3D pose (position is available, but orientation is in progress), ripeness and size of detected fruits, and some other unique IDs of the detected fruits are published on ROS2 network. Therefore, a ROS2 bag file is also provided to test the integration of the module into ROS2. 
+1. Trained Mask-RCNN models for instance segmentation of Strawberries and Tomatoes. The datasets employed for training and test are also shared for evaluation purposes. 
+2. ROS2 integrated framework, meaning 
+- Images, including colour and depth information, can be subscribed through a topic published by an RGBD camera node. 
+- Prediction results that contain fruit info, especially on detected fruit locations in terms of bounding boxes, segmentation masks, and 3D pose (position is available, but orientation is in progress), ripeness and size of detected fruits, and some other unique IDs of the detected fruits can be published on ROS2 network. 
+A ROS2 bag file is also provided to test the integration of the module into ROS2.
+3.  
 
 <p align="center">
 <a href="https://www.youtube.com/watch?v=opyMHjnkTxs"> <img 
