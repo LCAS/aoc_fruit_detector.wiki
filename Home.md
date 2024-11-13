@@ -1,3 +1,5 @@
+# AOC FRUIT DETECTOR
+
 [<img src="https://github.com/usmanzahidi/FruitDetector/blob/bdbb8dd3ad0c3653e78853b1774a04d6839e9813/data/figure/logo.png" alt="drawing" width="100"/>Lincoln’s Agri-OpenCore Fruit Dataset  <img src="https://github.com/usmanzahidi/FruitDetector/blob/main/data/figure/partners_logo.png" alt="drawing" width="200"/>
 ===================================]:#
 
@@ -21,10 +23,12 @@ The FruitDetector module is a part of larger Agri-OpenCore (AOC) framework and p
 - Fruit Detector model for Tomato
 - Fruit Detector and Ripeness Classifier model for Tomato 
 - The datasets employed for training and test are also shared for evaluation purposes. 
-**{2. ROS2 integrated framework](./2.-ROS2-Framework)**, meaning 
+
+**[2. ROS2 integrated framework](./2.-ROS2-Framework)**, meaning 
 - Images, including colour and depth information, can be subscribed through a topic published by an RGBD camera node. 
 - Prediction results that contain fruit info, especially on detected fruit locations in terms of bounding boxes, segmentation masks, and 3D pose (position is available, but orientation is in progress), ripeness and size of detected fruits, and some other unique IDs of the detected fruits can be published on ROS2 network. 
 - A ROS2 bag file is also provided to test the integration of the module into ROS2.
+
 **[3. An easy-to-use training module](./3.-Training-Module)** to
 - train better models for strawberry and tomato crops with larger datasets or
 - generate new models for different crop types, e.g. red pepper, asparagus, and apple.
