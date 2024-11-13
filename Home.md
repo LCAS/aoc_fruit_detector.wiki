@@ -45,7 +45,7 @@ An easy-to-use training module to
 src="https://img.youtube.com/vi/opyMHjnkTxs/0.jpg" border="10"/>
 </p>
 
-<p align="center">Data preview: Video showing detection of fruits and classification based on ripeness.</p>
+<p align="center">Data preview: Video showing detection of fruits and classification based on ripeness for strawberry use case.</p>
 
 
 ![strawberry annotation and prediction](https://github.com/LCAS/fruit_detector/blob/main/src/aoc_fruit_detector/scripts/data/figure/strawberry_prediction_rgbd.png)
