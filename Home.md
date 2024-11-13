@@ -20,7 +20,7 @@ The FruitDetector module is a part of larger Agri-OpenCore (AOC) framework and p
 - Fruit Detector and Ripeness Classifier model for Strawberry
 - Fruit Detector model for Tomato
 - Fruit Detector and Ripeness Classifier model for Tomato 
-- The datasets employed for training and test are also shared for evaluation purposes. 
+  The datasets employed for training and test are also shared for evaluation purposes. 
 2. ROS2 integrated framework, meaning 
 - Images, including colour and depth information, can be subscribed through a topic published by an RGBD camera node. 
 - Prediction results that contain fruit info, especially on detected fruit locations in terms of bounding boxes, segmentation masks, and 3D pose (position is available, but orientation is in progress), ripeness and size of detected fruits, and some other unique IDs of the detected fruits can be published on ROS2 network. 
