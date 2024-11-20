@@ -12,9 +12,9 @@
 [<p align="center">University of Lincoln, UK</p>]:#
 
 <p align="center">
-<a href="https://lcas.lincoln.ac.uk/nextcloud/index.php/apps/files/?dir=/shared/L-CAS/Agri-OpenCore/fruit_detector&fileid=6542736"> <img src="https://github.com/LCAS/fruit_detector/blob/main/src/aoc_fruit_detector/scripts/data/figure/download.png" width="150" height="50" border="10"/></p>
+<a href="https://lcas.lincoln.ac.uk/nextcloud/index.php/apps/files/?dir=/shared/L-CAS/Agri-OpenCore/fruit_detector&fileid=6542736"> <img src="https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/download.png" width="150" height="50" border="10"/></p>
 
-The FruitDetector module is a part of larger Agri-OpenCore (AOC) framework and provides 
+The FruitDetector module is a part of the larger Agri-OpenCore (AOC) framework and provides 
 
 ## [A. Trained Models](./A.-Trained-Models)
 
