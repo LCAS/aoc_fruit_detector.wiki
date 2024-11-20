@@ -1,10 +1,10 @@
 Annotation results of the trained models for strawberry and tomato use cases are indicated below.
 
-![strawberry annotation and prediction](https://github.com/LCAS/fruit_detector/blob/main/src/aoc_fruit_detector/scripts/data/figure/strawberry_prediction_rgbd.png)
+![strawberry annotation and prediction](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/strawberry_prediction_rgbd.png)
 <p align="left">Strawberry: Original Image (Col 1, Row 1), Depth Image (Col 1, Row 2), Annotated Image (Col 2, row 1), Predicted Image (Col 2, row 2), Annotated Depth (Col 3, Row 1), Predicted Depth (Col 3, Row 2)</p>
 
 
-![tomato annotation and prediction](https://github.com/LCAS/fruit_detector/blob/main/src/aoc_fruit_detector/scripts/data/figure/tomato_prediction_rgbd.png)
+![tomato annotation and prediction](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/tomato_prediction_rgbd.png)
 <p align="left">Tomato: Original Image (Col 1, Row 1), Depth Image (Col 1, Row 2), Annotated Image (Col 2, row 1), Predicted Image (Col 2, row 2), Annotated Depth (Col 3, Row 1), Predicted Depth (Col 3, Row 2)</p>
 
 ***
@@ -52,7 +52,7 @@ It should be noted that all training and validations are performed on RGB images
 
 ### Performance Evaluation  
 
-The average preciision (AP)  at different IoU intervals are given in Table 2.  
+The average precision (AP) at different IoU intervals is given in Table 2.  
 
 #### Strawberry
 
