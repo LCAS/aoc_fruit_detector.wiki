@@ -1,1 +1,1 @@
-Training module
+Training Procedure
