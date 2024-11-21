@@ -38,7 +38,7 @@ ROS2 integrated framework for fruit detection, meaning
 
 A ROS2 bag file is also provided to test the integration of the module into ROS2.
 
-## [C. Training Module](./C.-Training-Module)
+## [C. Training Module](./C.-Training-Procedure)
 
 An easy-to-use training module to
 - train better models for strawberry and tomato crops with larger datasets or
