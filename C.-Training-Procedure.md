@@ -1,4 +1,9 @@
-Training Procedure
+### Training Procedure
+
+### Model Training
+The "FruitDetector" module employs Mask-RCNN to predict the classified masks overlapping a fruit in a given image. Mask-RCNN is proposed and developed by a team at Facebook AI Research (FAIR) as an extension to Faster-RCNN as an instance segmentation tool. There are several packages that help in training, prediction and evaluation of Mask-RCNN models such as torchvision, mmdetection and detectron2. 
+
+We selected detectron2 over others because it comes from the originator and is well-maintained. There are several pretrained and baseline models available for detectron2 at [[1]](#1).
 
 
 ```yaml
@@ -42,3 +47,11 @@ settings:
   orientation_method: 'PCA'  #choose between PCA or LOG_POLAR
 
 ``` 
+
+
+
+## References
+<a id="1">[1]</a> 
+Detectron2, Facebook Artificial Intelligence Research Team. 
+Model zoo for detectron2 package, https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md?plain=1
+
