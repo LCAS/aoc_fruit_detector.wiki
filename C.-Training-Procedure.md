@@ -8,7 +8,9 @@ We selected detectron2 over others because it comes from the originator and is w
 ### Training Procedure
 #### FruitDetector Overview
 
-![strawberry annotation and prediction](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/fruit_detector_overview.png#center)
+The FruitDetector module has two modes of execution that primarily varies according to the required output. If the prediction results visualisation is required together with its COCO json file, then it is executed in debug mode. If low-latency execution with in-memory json message is required then it runs in optimized mode. The module include training, prediction and evaluation options which is mainly controlled through the configuration file.
+
+![Fruitdetector Overview](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/fruit_detector_overview.png#center)
 <p align="center">FruitDetector Overview: FruitDetector components and execution overview. </p>
 
 #### Installation
