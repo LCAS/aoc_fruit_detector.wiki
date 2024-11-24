@@ -84,8 +84,12 @@ The annotations are exported to COCO 1.0 format which is readable in detectron2.
           1581.0,
           545.5
 ```
+
+If the annotation is performed as labelled masks only, then package like MaskToCOCOJson available at [[3]](#3) could be used to convert it to JSON format.
  
 #### Configuration
+
+After annotation all images should be divided into 
 
 ```yaml
 datasets:
@@ -141,4 +145,6 @@ Detectron2, Facebook Artificial Intelligence Research Team.
 Model zoo for detectron2 package, https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md?plain=1 </br>
 <a id="2">[2]</a> 
 Package dependencies for FruitDetector, https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/fd_only_requirements.txt
+<a id="3">[3]</a> 
+Mask to COCO JSON converter, https://github.com/usmanzahidi/MaskToCOCOJson
 
