@@ -94,7 +94,7 @@ After annotation all images subset and their respective annotation files should 
 ##### Datasets
 This category comprises the user-defined train and test dataset names and download urls for train and test datasets if they are not available in the file directories. If under settings category download_assets is set to true the all these dataset will be downloaded to data directory before the start of the training. 
 ##### Files
-The files category has multiple file settings.
+The files category has multiple file settings such as defining "pretrained_model_file" entry which trains on top of user-defined pretrained model. The "model_file" entry has the model file name which is used for prediction. If one is training a model then it is recommended to put blank "model_file" entry as the output model from training would be place here. If pretrained model setting is empty string then the base Resnet 101 is used, this resnet model is defined in "config_file" entry. The "train_metadata_catalog_file" and "test_metadata_catalog_file" entries are for defining paths to metadata catalog file of detectron2. 
 ##### Directories
 ##### Settings
 ##### Training
@@ -113,7 +113,7 @@ files:
   # model file is required for prediction, if further training of previously trained model is required then model
   # and pretrained model should have the path to that model file.
   pretrained_model_file: './model/aoc_tomato_ripeness_151_90k.pth'
-  model_file: './model/aoc_tomato_ripeness_151_90k.pth'
+  model_file: ''
   config_file: 'COCO-InstanceSegmentation/mask_rcnn_R_101_FPN_3x.yaml'
   test_metadata_catalog_file: './data/dataset_catalogs/tomato_ripeness_test_metadata_catalog.pkl'
   train_dataset_catalog_file: './data/dataset_catalogs/tomato_ripeness_train_dataset_catalog.pkl'
