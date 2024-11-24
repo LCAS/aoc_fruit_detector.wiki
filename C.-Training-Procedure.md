@@ -165,17 +165,17 @@ There are three types of output from prediction;
 
 1. masks 
 2. Confidence of prediction 
-3. Orientation of fruit
+3. Centroid and Orientation of fruit
 
 The mask output for both strawberry and tomato models are shown in Figures;
 
-![Output masks](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/cvat_annotation.png#center)
-<p align="center">Predicted masks for strawberries </p>
+![Output masks](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/mask_output_without_bbox_fruits.png#center)
+<p align="center">Predicted masks outline for strawberries for fruit only class  </p>
 
-![Output masks](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/cvat_annotation.png#center)
-<p align="center">Predicted masks for tomatoes </p>
+![Output masks](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/mask_output_with_bbox_ripe_unripe.jpg#center)
+<p align="center">Predicted masks for tomatoes with bounding boxes and ripeness classes </p>
 
-
+The predicted json file is a non-standard COCO-json, as it includes confidence of prediction in percentage and the centroid and orientation of fruit for each mask.
 
 
 
