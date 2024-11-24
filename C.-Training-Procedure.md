@@ -21,9 +21,17 @@ pip install -r fd_only_requirements.txt
 ```
 
 ##### Hardware requirements
-
-
-
+We configured FPN101 Resnet pretrained model which is limited with a minimum GPU memory requiremeny of 5.2 GB.
+```yaml
+_BASE_: "../Base-RetinaNet.yaml"
+MODEL:
+  WEIGHTS: "detectron2://ImageNetPretrained/MSRA/R-101.pkl"
+  RESNETS:
+    DEPTH: 101
+SOLVER:
+  STEPS: (210000, 250000)
+  MAX_ITER: 270000
+```
 #### Annotation
 #### Configuration
 
