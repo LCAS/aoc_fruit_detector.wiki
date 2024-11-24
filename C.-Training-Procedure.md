@@ -39,6 +39,51 @@ The annotation is performed by creating labelled mask on each fruit. We have two
 ![CVAT screenshot](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/cvat_annotation.png#center)
 <p align="center">CVAT Annotation environment. </p>
 
+The annotations are exported to COCO 1.0 format which is readable in detectron2. Parts of annotations are shown here for illustration.
+```json
+"info": {
+    "description": "Exported from AOC_Json_Exporter",
+    "url": "https://www.lincoln.ac.uk/home/liat/",
+    "version": "1.0",
+    "year": 2021,
+    "contributor": "Lincoln Institute of Agri-food Technology",
+    "date_created": "2024-11-16 15:02:16.135036"
+  },
+  "licenses": [
+    {
+      "url": "https://www.lincoln.ac.uk/home/liat/",
+      "id": "1",
+      "name": "placeholder license"
+    }
+  ],
+  "images": [
+    {
+      "license": 0,
+      "file_name": "20231128-150802.jpg",
+      "coco_url": "",
+      "height": 1080,
+      "width": 1920,
+      "date_captured": "",
+      "flickr_url": "n/a",
+      "darwin_url": "",
+      "darwin_workview_url": "",
+      "id": 1
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "segmentation": [
+        [
+          1583.0,
+          545.5,
+          1582.0,
+          545.5,
+          1581.0,
+          545.5
+```
  
 #### Configuration
 
