@@ -94,6 +94,7 @@ After annotation all images subset and their respective annotation files should 
 ##### Datasets
 This category comprises the user-defined train and test dataset names and download urls for train and test datasets if they are not available in the file directories. If under settings category download_assets is set to true the all these dataset will be downloaded to data directory before the start of the training. 
 ##### Files
+The files category has multiple file settings.
 ##### Directories
 ##### Settings
 ##### Training
