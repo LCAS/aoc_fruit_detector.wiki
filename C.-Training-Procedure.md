@@ -59,6 +59,7 @@ settings:
 ``` 
 #### Training and Evaluation
 ##### Pre-trained Models
+##### Output 1. masks 2. Confidence of prediction 3. Orientation of fruit
 
 
 
