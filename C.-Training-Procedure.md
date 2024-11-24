@@ -158,6 +158,7 @@ python detectron_trainer.py
 ```python
 python detectron_predictor.py
 ```
+The detectron_predictor.py script also performs evaluation after the predictions.
 
 ##### Output 
 There are three types of output from prediction;
@@ -166,7 +167,13 @@ There are three types of output from prediction;
 2. Confidence of prediction 
 3. Orientation of fruit
 
+The mask output for both strawberry and tomato models are shown in Figures;
 
+![Output masks](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/cvat_annotation.png#center)
+<p align="center">Predicted masks for strawberries </p>
+
+![Output masks](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/cvat_annotation.png#center)
+<p align="center">Predicted masks for tomatoes </p>
 
 
 
