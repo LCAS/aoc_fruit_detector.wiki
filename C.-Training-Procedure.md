@@ -34,7 +34,10 @@ SOLVER:
 ```
 #### Annotation
 
-The annotation is performed by creating labelled mask on each fruit. We have two different types of annotations such as 1. Fruit Only 2. Ripeness categories (ripe, unripe). There are several tools available for annotations such as labelbox, V7 Darwin that are paid platforms, contrarily CVAT is Intel's free annotation platform.
+The annotation is performed by creating labelled mask on each fruit. We have two different types of annotations such as 1. Fruit Only 2. Ripeness categories (ripe, unripe). There are several tools available for annotations such as labelbox, V7 Darwin that are paid platforms, contrarily CVAT is Intel's free annotation platform. A screenshot of CVAT annotation is shown below.
+
+![CVAT screenshot](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/cvat_annotation.png#center)
+<p align="center">CVAT Annotation environment. </p>
 
  
 #### Configuration
