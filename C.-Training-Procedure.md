@@ -92,8 +92,7 @@ If the annotation is performed as labelled masks only, then package like MaskToC
 After annotation all images subset and their respective annotation files should be place in three folder (train,test,val). As the user-defined dataset are non-native and custom for the detectron2 base, therefore its registration is required. There are five different types of configurations that are described below;
 
 ##### Datasets
-All folders defined above should be registered as a separate dataset with unique names. In the following example they are "aoc_train_dataset" and "aoc_test_dataset". The dataset should represent the image folder and the annotation file belonging to it. The directory associated with the dataset is defined in "train_image_dir" under "directories" category of the configuration file. The annotation which is a json file is defined in "train_annotation_file" entry. These three entries would make a custom dataset for aoc_train_dataset in our example.
-
+This category comprises the user-defined train and test dataset names and download urls for train and test datasets if they are not available in the file directories. If under settings category download_assets is set to true the all these dataset will be downloaded to data directory before the start of the training. 
 ##### Files
 ##### Directories
 ##### Settings
@@ -141,6 +140,9 @@ settings:
   orientation_method: 'PCA'  #choose between PCA or LOG_POLAR
 ``` 
 #### Training and Evaluation
+
+All folders defined above should be registered as a separate dataset with unique names. In the following example they are "aoc_train_dataset" and "aoc_test_dataset". The dataset should represent the image folder and the annotation file belonging to it. The directory associated with the dataset is defined in "train_image_dir" under "directories" category of the configuration file. The annotation which is a json file is defined in "train_annotation_file" entry. These three entries would make a custom dataset for aoc_train_dataset in our example.
+
 ##### Pre-trained Models
 ##### Output 1. masks 2. Confidence of prediction 3. Orientation of fruit
 
