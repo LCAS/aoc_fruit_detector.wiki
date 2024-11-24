@@ -89,7 +89,7 @@ If the annotation is performed as labelled masks only, then package like MaskToC
  
 #### Configuration
 
-After annotation all images should be divided into 
+After annotation all images subset and their respective annotation files should be place in three folder (train,test,val). As the user-defined dataset are non-native and custom for the detectron2 base, therefore its registration is required. 
 
 ```yaml
 datasets:
@@ -142,9 +142,9 @@ settings:
 ## References
 <a id="1">[1]</a> 
 Detectron2, Facebook Artificial Intelligence Research Team. 
-Model zoo for detectron2 package, https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md?plain=1 </br>
+Model zoo for detectron2 package, https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md?plain=1  <br />
 <a id="2">[2]</a> 
-Package dependencies for FruitDetector, https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/fd_only_requirements.txt
+Package dependencies for FruitDetector, https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/fd_only_requirements.txt  <br />
 <a id="3">[3]</a> 
 Mask to COCO JSON converter, https://github.com/usmanzahidi/MaskToCOCOJson
 
