@@ -14,6 +14,16 @@ The FruitDetector module has two modes of execution that primarily varies accord
 <p align="center">FruitDetector Overview: FruitDetector components and execution overview. </p>
 
 #### Installation
+The installation of dependencies are defined in the requirements file available at [[2]](#2). The installation of packages is performed by a single command;
+
+```yaml
+pip install -r fd_only_requirements.txt
+```
+
+##### Hardware requirements
+
+
+
 #### Annotation
 #### Configuration
 
@@ -69,4 +79,6 @@ settings:
 <a id="1">[1]</a> 
 Detectron2, Facebook Artificial Intelligence Research Team. 
 Model zoo for detectron2 package, https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md?plain=1
+<a id="2">[2]</a> 
+Package dependencies for FruitDetector, https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/fd_only_requirements.txt
 
