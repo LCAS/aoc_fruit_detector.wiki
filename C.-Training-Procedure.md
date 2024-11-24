@@ -6,20 +6,14 @@ The "FruitDetector" module employs Mask-RCNN to predict the classified masks ove
 We selected detectron2 over others because it comes from the originator and is well-maintained. There are several pretrained and baseline models available for detectron2 at [[1]](#1). The pretrained models are trained on selection of datasets that are native to the detectron2 package. If a new dataset has to be trained, then it should be added as a custom dataset and should be trained on a defined pretrained dataset.
 
 ### Training Procedure
+#### FruitDetector Overview
+
+![strawberry annotation and prediction](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/fruit_detector_overview.png#center)
+<p align="center">FruitDetector Overview: FruitDetector components and execution overview. </p>
 
 #### Installation
 #### Annotation
 #### Configuration
-#### Training and Evaluation
-##### Pre-trained Models
-
-
-
-
-
-
-![strawberry annotation and prediction](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/fruit_detector_overview.png#center)
-<p align="center">FruitDetector Overview: FruitDetector components and execution overview. </p>
 
 ```yaml
 datasets:
@@ -61,6 +55,10 @@ settings:
   bbox: true
   orientation_method: 'PCA'  #choose between PCA or LOG_POLAR
 ``` 
+#### Training and Evaluation
+##### Pre-trained Models
+
+
 
 
 
