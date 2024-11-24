@@ -21,7 +21,7 @@ pip install -r fd_only_requirements.txt
 ```
 
 ##### Hardware requirements
-We configured FPN101 Resnet pretrained model which is limited with a minimum GPU memory requiremeny of 5.2 GB.
+The minimum requirement for host PC with x64 architecture is 16 GB RAM and a GPU capable of running CUDA 10. We configured FPN101 Resnet pretrained model which is limited with a minimum GPU memory requiremeny of 5.2 GB.
 ```yaml
 _BASE_: "../Base-RetinaNet.yaml"
 MODEL:
