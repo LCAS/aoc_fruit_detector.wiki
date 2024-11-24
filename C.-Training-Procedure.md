@@ -94,11 +94,18 @@ After annotation all images subset and their respective annotation files should 
 ##### Datasets
 This category comprises the user-defined train and test dataset names and download urls for train and test datasets if they are not available in the file directories. If under settings category download_assets is set to true the all these dataset will be downloaded to data directory before the start of the training. 
 ##### Files
-The files category has multiple file settings such as defining "pretrained_model_file" entry which trains on top of user-defined pretrained model. The "model_file" entry has the model file name which is used for prediction. If one is training a model then it is recommended to put blank "model_file" entry as the output model from training would be place here. If pretrained model setting is empty string then the base Resnet 101 is used, this resnet model is defined in "config_file" entry. The "train_metadata_catalog_file" and "test_metadata_catalog_file" entries are for defining paths to metadata catalog file of detectron2. The files save class names, dataset information and colour description for annotation process. The file name given in these entries will be created during the training process. The train and test datasets' annotations are given in "train_annotation_file" and "test_annotation_file" entries, respectively.
+The files category has multiple file settings such as defining "pretrained_model_file" entry which trains on top of user-defined pre-trained model. The "model_file" entry has the model file name which is used for prediction. If one is training a model then it is recommended to put blank "model_file" entry as the output model from training would be place here. If pre-trained model setting is empty string then the base Resnet 101 is used, this resnet model is defined in "config_file" entry. The "train_metadata_catalog_file" and "test_metadata_catalog_file" entries are for defining paths to metadata catalog file of detectron2. The files save class names, dataset information and colour description for annotation process. The file name given in these entries will be created during the training process. The train and test datasets' annotations are given in "train_annotation_file" and "test_annotation_file" entries, respectively.
  
 ##### Directories
-##### Settings
+The directories with images for datasets are defined in "train_image_dir" and "test_image_dir" entries. The "training_output_dir" is the directory which holds all iterative outputs which is saved after 5000 iterations and other statistical measure used for evaluation purpose. 
+The "prediction_output_dir" is the directory where annotated prediction images are saved. The "prediction_json_dir" is the path where all predicted json files are saved. Both these entries are enabled only in the debug mode.
+
 ##### Training
+
+The configuration related to training such as number of iteration, class labels and learning rate are defined in "epochs", "number_of_classes", and "learning_rate" entries. The use may select between SGD or Adam in "optimizer" entry.
+
+##### Settings
+The settings category is for general execution options such as "download_assets" is enabled when pre-trained models is to be downloaded before the training process starts automatically from the module. The "segm_masks_only" and "bbox" are for annotation output settings to set segmentation mask or to include the bounding box.The module output the orientation of fruits and has the possibility to select between two methods namely a. PCA and b. LOG_POLAR transform. PCA is set as default and is defined in "orientation_method" entry.
 
 
 ```yaml
