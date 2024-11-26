@@ -14,4 +14,4 @@ When the annotations are achieved, that information is stored in a defined messa
 
 In the default settings, the FruitInfoArray stores annotations for fruits in `aoc_fruit_detector/FruitInfoMessage` format, the employed RGB and depth images in `sensor_msgs/Image` format, and the annotated image visualising detected fruits' centroid, mask and orientation information on the original RGB image.
 
-#and detection results are published on the fruit info message
+The detection results are published on the `/fruit_info` message and marked annotations are published on the `/image_composed` message. 
