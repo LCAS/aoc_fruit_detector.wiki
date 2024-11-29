@@ -15,3 +15,5 @@ When the annotations are achieved, that information is stored in a defined messa
 In the default settings, the FruitInfoArray stores annotations for fruits in `FruitInfoMessage` format, the employed RGB and depth images in `sensor_msgs/Image` format, and the annotated image for visualisation purposes in `sensor_msgs/Image` format. In ROS2, the visualisation function can draw the detected fruits' centroid, mask, and orientation information on the original RGB image.
 
 The detection results are published on the `/fruit_info` message and marked annotations are published on the `/image_composed` message. 3D poses of the detected fruits are also published as RViz marker arrays on the `/fruit_markers` message.
+
+Publishing the image, the depth image, the annotated image and the marker arrays can be switched off with the ROS2 parameter server. 
