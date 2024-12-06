@@ -160,7 +160,7 @@ python detectron_predictor.py
 ```
 The detectron_predictor.py script also performs evaluation after the predictions.
 
-##### Output 
+#### Output 
 There are three types of output from prediction;
 
 1. masks 
@@ -177,7 +177,12 @@ The mask output for both strawberry and tomato models are shown in Figures;
 
 The predicted json file is a non-standard COCO-json, as it includes confidence of prediction in percentage and the centroid and orientation of fruit for each mask.
 
+##### Fruit Orientation
 
+The fruit orientation angle and centroid are also included in the annotation of each segmentation mask in the json message and file. The key for orientation information is "Orientation" in the json output. In debug mode, the vectors between which the angles are calculated are annotated on predicted images with text annotation as shown in the figure.
+
+![Output masks](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/mask_output_with_bbox_ripe_unripe.jpg#center)
+<p align="center">Predicted masks for tomatoes with bounding boxes and ripeness classes </p>
 
 ## References
 <a id="1">[1]</a> 
