@@ -182,10 +182,10 @@ The predicted json file is a non-standard COCO-json, as it includes confidence o
 The fruit orientation angle and centroid are also included in the annotation of each segmentation mask in the json message and file. The key for orientation information is "Orientation" in the json output. In debug mode, the vectors between which the angles are calculated are annotated on predicted images with text annotation as shown in the figure.
 
 ![Output masks](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/orientation_strawberry.png#center)
-<p align="center">Strawberry: Orientation vector in yellow, y-axis as reference vector </p>
+<p align="center">Strawberry: Orientation vector (in yellow), y-axis as reference vector (in blue)</p>
 
 ![Output masks](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/orientation_tomato.jpg#center)
-<p align="center">Tomato: Orientation vector in yellow, y-axis as reference vector </p>
+<p align="center">Tomato: Orientation vector (in yellow), y-axis as reference vector (in blue) </p>
 
 ## References
 <a id="1">[1]</a> 
