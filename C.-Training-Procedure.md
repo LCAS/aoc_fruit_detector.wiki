@@ -121,7 +121,7 @@ files:
   # model file is required for prediction, if further training of previously trained model is required then model
   # and pretrained model should have the path to that model file.
   pretrained_model_file: './model/aoc_tomato_ripeness_151_90k.pth'
-  model_file: ''
+  model_file: './model/aoc_tomato_ripeness_151_90k.pth'
   config_file: 'COCO-InstanceSegmentation/mask_rcnn_R_101_FPN_3x.yaml'
   test_metadata_catalog_file: './data/dataset_catalogs/tomato_ripeness_test_metadata_catalog.pkl'
   train_dataset_catalog_file: './data/dataset_catalogs/tomato_ripeness_train_dataset_catalog.pkl'
@@ -144,9 +144,10 @@ training:
 settings:
   download_assets: false # if assets such as model and datasets should be downloaded
   rename_pred_images: false #rename the predicted images in img_000001.png like format
-  segm_masks_only: true
-  bbox: true
-  orientation_method: 'PCA'  #choose between PCA or LOG_POLAR
+  segm_masks: false
+  bbox: false
+  show_orientation: true
+  fruit_type: 'tomato'
 ``` 
 #### Training and Evaluation
 
