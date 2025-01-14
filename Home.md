@@ -16,7 +16,7 @@
 
 The FruitDetector module is a part of the larger Agri-OpenCore (AOC) framework and provides tools for training, prediction and visualisation of detecting fruit for harvesting applications.
 
-![strawberry annotation and prediction](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/aoc_fruit_detector_overview.png)
+![strawberry annotation and prediction](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/aoc_fruit_detector_overview_v2.png)
 <p align="left">An overview of components of Fruit Detector module, its input and output.</p>
 
 
