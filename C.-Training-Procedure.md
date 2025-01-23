@@ -21,7 +21,7 @@ pip install -r fd_only_requirements.txt
 ```
 
 ##### Hardware requirements
-The minimum requirement for host PC with x64 architecture is 16 GB RAM and a GPU capable of running CUDA 10. We configured FPN101 Resnet pretrained model which is limited with a minimum GPU memory requiremeny of 5.2 GB.
+The minimum requirement for host PC with x64 architecture is 16 GB RAM and a GPU capable of running CUDA 10. We configured the FPN101 Resnet pre-trained model, which is limited with a minimum GPU memory requirement of 5.2 GB.
 ```yaml
 _BASE_: "../Base-RetinaNet.yaml"
 MODEL:
@@ -34,12 +34,12 @@ SOLVER:
 ```
 #### Annotation
 
-The annotation is performed by creating labelled mask on each fruit. We have two different types of annotations such as 1. Fruit Only 2. Ripeness categories (ripe, unripe). There are several tools available for annotations such as labelbox, V7 Darwin that are paid platforms, contrarily CVAT is Intel's free annotation platform. A screenshot of CVAT annotation is shown in the example below. The example shows image and metadata info along with the mask coordinates under segmentation section.
+The annotation is performed by creating labeled masks on each fruit. We have two different types of annotations such as 1. Fruit Only 2. Ripeness categories (ripe, unripe). Several tools available for annotations such as labelbox, V7 Darwin that are paid platforms, contrarily CVAT is Intel's free annotation platform. A screenshot of the CVAT annotation is shown in the example below. The example shows image and metadata info along with the mask coordinates under the segmentation section.
 
 ![CVAT screenshot](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/cvat_annotation.png#center)
 <p align="center">CVAT Annotation environment. </p>
 
-The annotations are exported to COCO 1.0 format which is readable in detectron2. Parts of annotations are shown here for illustration.
+The annotations are exported to COCO 1.0 format, readable in detectron2. Parts of annotations are shown here for illustration.
 ```json
 "info": {
     "description": "Exported from AOC_Json_Exporter",
@@ -85,27 +85,27 @@ The annotations are exported to COCO 1.0 format which is readable in detectron2.
           545.5
 ```
 
-If the annotation is performed as labelled masks only, then package like MaskToCOCOJson available at [[3]](#3) could be used to convert it to JSON format.
+If the annotation is performed as labeled masks only, then a package like MaskToCOCOJson available at [[3]](#3) could be used to convert it to JSON format.
  
 #### Configuration
 
-After annotation all images subset and their respective annotation files should be place in three folder (train,test,val). As the user-defined dataset are non-native and custom for the detectron2 base, therefore its registration is required. There are five different types of configurations that are described below;
+After annotation, all image subsets and their respective annotation files should be placed in three folders (train, test,val). As the user-defined dataset is non-native and custom for the detectron2 base, therefore its registration is required. Five different types of configurations are described below;
 
 ##### Datasets
-This category comprises the user-defined train and test dataset names and download urls for train and test datasets if they are not available in the file directories. If under settings category download_assets is set to true the all these dataset will be downloaded to data directory before the start of the training. 
+This category comprises the user-defined train and test dataset names and download URLs for train and test datasets if unavailable in the file directories. If under the settings category, download_assets is set to true; then all these datasets will be downloaded to the data directory before the start of the training. 
 ##### Files
-The files category has multiple file settings such as defining "pretrained_model_file" entry which trains on top of user-defined pre-trained model. The "model_file" entry has the model file name which is used for prediction. If one is training a model then it is recommended to put blank "model_file" entry as the output model from training would be place here. If pre-trained model setting is empty string then the base Resnet 101 is used, this resnet model is defined in "config_file" entry. The "train_metadata_catalog_file" and "test_metadata_catalog_file" entries are for defining paths to metadata catalog file of detectron2. The files save class names, dataset information and colour description for annotation process. The file name given in these entries will be created during the training process. The train and test datasets' annotations are given in "train_annotation_file" and "test_annotation_file" entries, respectively.
+The files category has multiple file settings, such as defining the "pretrained_model_file" entry, which trains on top of the user-defined pre-trained model. The "model_file" entry has the model file name used for prediction. If one is training a model, it is recommended to put a blank "model_file" entry as the output model from training would be placed here. If the pre-trained model setting is the empty string, then the base Resnet 101 is used; this ResNet model is defined in the "config_file" entry. The "train_metadata_catalog_file" and "test_metadata_catalog_file" entries define paths to the metadata catalog file of detectron2. The files save class names, dataset information, and colour descriptions for annotation. The file name in these entries will be created during training. The train and test datasets' annotations are in "train_annotation_file" and "test_annotation_file" entries, respectively.
  
 ##### Directories
-The directories with images for datasets are defined in "train_image_dir" and "test_image_dir" entries. The "training_output_dir" is the directory which holds all iterative outputs which is saved after 5000 iterations and other statistical measure used for evaluation purpose. 
-The "prediction_output_dir" is the directory where annotated prediction images are saved. The "prediction_json_dir" is the path where all predicted json files are saved. Both these entries are enabled only in the debug mode.
+The directories with images for datasets are defined in "train_image_dir" and "test_image_dir" entries. The "training_output_dir" is the directory that holds all iterative outputs saved after 5000 iterations and other statistical measures used for evaluation purposes. 
+The "prediction_output_dir" is the directory where annotated prediction images are saved. The "prediction_json_dir" is the path where all predicted JSON files are saved. Both these entries are enabled only in the debug mode.
 
 ##### Training
 
-The configuration related to training such as number of iteration, class labels and learning rate are defined in "epochs", "number_of_classes", and "learning_rate" entries. The use may select between SGD or Adam in "optimizer" entry.
+The configuration related to training such as number of iteration, class labels and learning rate are defined in "epochs", "number_of_classes", and "learning_rate" entries. The user may select between SGD or Adam in the "optimizer" entry.
 
 ##### Settings
-The settings category is for general execution options such as "download_assets" is enabled when pre-trained models is to be downloaded before the training process starts automatically from the module. The "segm_masks_only" and "bbox" are for annotation output settings to set segmentation mask or to include the bounding box.The module output the orientation of fruits and has the possibility to select between two methods namely a. PCA and b. LOG_POLAR transform. PCA is set as default and is defined in "orientation_method" entry.
+The settings category is for general execution options, such as "download_assets" is enabled when pre-trained models are to be downloaded before the training process starts automatically from the module. The "segm_masks_only" and "bbox" are for annotation output settings to set segmentation masks or include the bounding box. The module outputs the orientation of fruits by utilizing the PCA method.
 
 
 ```yaml
@@ -150,7 +150,7 @@ settings:
   bbox: false
   show_orientation: true
   fruit_type: 'strawberry' # currently supported for "strawberry" or "tomato"
-  validation_period: 500 # Smaller validation will increase training time. The value is set to have 100 validation during training
+  validation_period: 500 # Smaller validation will increase training time. The value is set to have 100 validations during training
 ``` 
 #### Training and Evaluation
 
@@ -165,15 +165,20 @@ python detectron_predictor.py
 The detectron_predictor.py script also evaluates the predictions.
 
 #### Validation
-The validation during training is configured by parameter entries like, a) validation_dataset_name b) validation_image_dir c) validation_annotation_file, and d) validation_period. 
+The validation during training is configured by parameter entries such as, 
 
+ 1. validation_dataset_name 
+ 2. validation_image_dir 
+ 3. validation_annotation_file 
+ 4. validation_period 
 
+The first three parameters set the resource name and paths, and the "validation_period" sets the training epochs, after which validation will occur. If validation is not sought, then "validation_period" could be disabled by setting it to more than the "epochs".
 
 #### Output 
 There are three types of output from prediction;
 
 1. masks 
-2. Confidence of prediction 
+2. Confidence in prediction 
 3. Centroid and Orientation of fruit
 
 The mask output for both strawberry and tomato models are shown in Figures;
@@ -184,11 +189,11 @@ The mask output for both strawberry and tomato models are shown in Figures;
 ![Output masks](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/mask_output_with_bbox_ripe_unripe.jpg#center)
 <p align="center">Predicted masks for tomatoes with bounding boxes and ripeness classes </p>
 
-The predicted json file is a non-standard COCO-json, as it includes confidence of prediction in percentage and the centroid and orientation of fruit for each mask.
+The predicted JSON file is a non-standard COCO-JSON, as it includes confidence in the prediction of percentage and the centroid and orientation of fruit for each mask.
 
 ##### Fruit Orientation
 
-The fruit orientation angle and centroid are also included in the annotation of each segmentation mask in the json message and file. The key for orientation information is "Orientation" in the json output. In debug mode, the vectors between which the angles are calculated are annotated on predicted images with text annotation as shown in the figure.
+The fruit orientation angle and centroid are also included in the annotation of each segmentation mask in the JSON message and file. The key for orientation information is "Orientation" in the JSON output. In debug mode, the vectors between which the angles are calculated are annotated on predicted images with text annotation, as shown in the figure.
 
 ![Output masks](https://github.com/LCAS/aoc_fruit_detector/blob/main/scripts/data/figure/orientation_strawberry.png#center)
 <p align="center">Strawberry: Orientation vector (in yellow), y-axis as reference vector (in blue)</p>
