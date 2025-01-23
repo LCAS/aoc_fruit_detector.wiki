@@ -112,46 +112,49 @@ The settings category is for general execution options such as "download_assets"
 datasets:
   train_dataset_name: 'aoc_train_dataset'
   test_dataset_name: 'aoc_test_dataset'
-  dataset_train_annotation_url: 'https://lncn.ac/aocanntrain'
+  validation_dataset_name: 'aoc_validation_dataset'
+  dataset_train_annotation_url: 'https://lncn.ac/aocanntrain' 
   dataset_train_images_url: 'https://lncn.ac/aocdatatrain'
-  dataset_test_annotation_url: 'https://lncn.ac/aocanntest'
+  dataset_test_annotation_url: 'https://lncn.ac/aocanntest' 
   dataset_test_images_url: 'https://lncn.ac/aocdatatest'
 files:
-  # pretrained model used as a training base model, if set as empty, the config file will use imagenet trained model as base.
-  # model file is required for prediction, if further training of previously trained model is required then model
-  # and pretrained model should have the path to that model file.
-  pretrained_model_file: './model/aoc_tomato_ripeness_151_90k.pth'
-  model_file: './model/aoc_tomato_ripeness_151_90k.pth'
+  # pretrained model is used as a training base model; if set as empty, the config file will use the imagenet trained model as a base.
+  pretrained_model_file: ''
+  # model_file: './model/aoc_tomato_ripeness_151_40k.pth'
+  model_file: './model/aoc_strawberry_class_ripeness.pth' #'./model/aoc_model.pth'
   config_file: 'COCO-InstanceSegmentation/mask_rcnn_R_101_FPN_3x.yaml'
-  test_metadata_catalog_file: './data/dataset_catalogs/tomato_ripeness_test_metadata_catalog.pkl'
-  train_dataset_catalog_file: './data/dataset_catalogs/tomato_ripeness_train_dataset_catalog.pkl'
+  test_metadata_catalog_file: './data/dataset_catalogs/tom_test_metadata_catalog.pkl'
+  train_dataset_catalog_file: './data/dataset_catalogs/tom_train_dataset_catalog.pkl'
   train_annotation_file: './data/tomato_dataset/train/annotations/ripeness_class_annotations.json'
   test_annotation_file: './data/tomato_dataset/test/annotations/ripeness_class_annotations.json'
+  validation_annotation_file: './data/tomato_dataset/val/annotations/ripeness_class_annotations.json'
   model_url: 'https://lncn.ac/aocmodel'
   meta_catalog_url: 'https://lncn.ac/aocmeta'
   train_catalog_url: 'https://lncn.ac/aoccat'
 directories:
-  train_image_dir: './data/tomato_dataset/train/'
-  test_image_dir: './data/tomato_dataset/test/'
+  train_image_dir: './data/strawberry_dataset/train/'
+  test_image_dir: './data/bag/rgbd/' #'./data/strawberry_dataset/test/'
+  validation_image_dir: './data/tomato_dataset/val/'
   training_output_dir: './data/training_output/'
-  prediction_output_dir: 'data/prediction_output/test_images/'
-  prediction_json_dir: './data/annotations/predicted/'
+  prediction_output_dir: './data/prediction_output/test_images/'
+  prediction_json_dir: './data/annotations/predicted/' 
 training:
-  epochs: 50000
+  epochs: 40000
   number_of_classes: 2
   optimizer: 'SGD'
   learning_rate: 0.0025
 settings:
   download_assets: false # if assets such as model and datasets should be downloaded
   rename_pred_images: false #rename the predicted images in img_000001.png like format
-  segm_masks: false
+  segm_masks: true
   bbox: false
   show_orientation: true
-  fruit_type: 'tomato'
+  fruit_type: 'strawberry' # currently supported for "strawberry" or "tomato"
+  validation_period: 500 # Smaller validation will increase training time. The value is set to have 100 validation during training
 ``` 
 #### Training and Evaluation
 
-All folders defined above should be registered as a separate dataset with unique names. In the following example they are "aoc_train_dataset" and "aoc_test_dataset". The dataset should represent the image folder and the annotation file belonging to it. The directory associated with the dataset is defined in "train_image_dir" under "directories" category of the configuration file. The annotation which is a json file is defined in "train_annotation_file" entry. These three entries would make a custom dataset for aoc_train_dataset in our example. The module is controlled by the configuration file whose entries are explained in configuration section. The trainer and predictor modules are called by following commands.
+All folders above should be registered as a separate dataset with unique names. In the following example they are "aoc_train_dataset" and "aoc_test_dataset". The dataset should represent the image folder and the annotation file. The directory associated with the dataset is defined in the "train_image_dir" under the "directories" category of the configuration file. The annotation, a JSON file, is described in the "train_annotation_file" entry. These three entries would make a custom dataset for aoc_train_dataset in our example. The configuration file controls the module, whose entries are explained in the configuration section. The trainer and predictor modules are called by following commands.
 
 ```python
 python detectron_trainer.py
@@ -159,7 +162,12 @@ python detectron_trainer.py
 ```python
 python detectron_predictor.py
 ```
-The detectron_predictor.py script also performs evaluation after the predictions.
+The detectron_predictor.py script also evaluates the predictions.
+
+#### Validation
+The validation during training is configured by parameter entries like, a) validation_dataset_name b) validation_image_dir c) validation_annotation_file, and d) validation_period. 
+
+
 
 #### Output 
 There are three types of output from prediction;
