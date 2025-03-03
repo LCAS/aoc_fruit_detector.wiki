@@ -154,14 +154,14 @@ settings:
 ``` 
 #### Training and Evaluation
 
-All folders above should be registered as a separate dataset with unique names. In the following example they are "aoc_train_dataset" and "aoc_test_dataset". The dataset should represent the image folder and the annotation file. The directory associated with the dataset is defined in the "train_image_dir" under the "directories" category of the configuration file. The annotation, a JSON file, is described in the "train_annotation_file" entry. These three entries would make a custom dataset for aoc_train_dataset in our example. The configuration file controls the module, whose entries are explained in the configuration section. The trainer and predictor modules are called by following commands.
+All folders above should be registered as a separate dataset with unique names. In the following example they are "aoc_train_dataset" and "aoc_test_dataset". The dataset should represent the image folder and the annotation file. The directory associated with the dataset is defined in the "train_image_dir" under the "directories" category of the configuration file. The annotation, a JSON file, is described in the "train_annotation_file" entry. These three entries would make a custom dataset for aoc_train_dataset in our example. The configuration file controls the module, whose entries are explained in the configuration section. 
+
+Calls to trainer and predictor are illustrated in call_predictor and call_trainer functions in predictor.py file, which serves as the starting point.
 
 ```python
-python detectron_trainer.py
+python predictor.py
 ```
-```python
-python detectron_predictor.py
-```
+
 The detectron_predictor.py script also evaluates the predictions.
 
 #### Validation
