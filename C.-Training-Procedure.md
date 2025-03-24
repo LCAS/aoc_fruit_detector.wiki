@@ -149,7 +149,7 @@ settings:
   segm_masks: true
   bbox: false
   show_orientation: true
-  fruit_type: 'strawberry' # currently supported for "strawberry" or "tomato"
+  fruit_type: 'strawberry' # ONLY required for fruit orientations. Currently supported for "strawberry" or "tomato"
   validation_period: 500 # Smaller validation will increase training time. The value is set to have 100 validations during training
 ``` 
 #### Training and Evaluation
